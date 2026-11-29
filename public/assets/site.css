@@ -226,6 +226,7 @@ html.menu-open { overflow: hidden; }
 .field--full { grid-column: 1 / -1; }
 .field label { font-weight: 600; font-size: var(--sc-t-sm); }
 .opt { font-weight: 400; color: var(--paper-soft); }
+.field .hint { margin: 0; font-weight: 400; font-size: var(--sc-t-sm); line-height: 1.4; color: var(--paper-soft); }
 .field input:not([type="checkbox"]), .field select, .field textarea { width: 100%; min-height: 3rem; padding: 0.7rem 0.85rem; border-radius: 8px; border: 1.5px solid #c3cfd6; background: #fbfcfc; color: var(--paper-ink); transition: border-color 160ms var(--sc-ease-out), box-shadow 160ms var(--sc-ease-out); }
 .field input[type="file"] { padding: 0.6rem; }
 .field input:hover, .field select:hover, .field textarea:hover { border-color: #92a5b1; }

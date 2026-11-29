@@ -33,6 +33,11 @@
         <input class="cw-field" name="email" type="email" autocomplete="email" maxlength="120" placeholder="Email, if you want">
         <input class="cw-field" name="postcode" autocomplete="postal-code" maxlength="10" required placeholder="Postcode">
         <select class="cw-field" name="job" required></select>
+        <label class="cw-heat">
+          <span>Heat pump make and model (if you have one)</span>
+          <input class="cw-field" name="heat_pump" maxlength="120" autocomplete="off">
+          <span class="cw-hint">For example Vaillant aroTHERM plus 5 kW. Not sure? Leave it blank.</span>
+        </label>
         <textarea class="cw-field cw-area" name="message" maxlength="4000" required placeholder="What's happening?"></textarea>
         <select class="cw-field" name="best_time"></select>
         <label class="cw-check"><input name="consent" type="checkbox" value="yes" required> I'm happy for Callum to contact me about this job.</label>
