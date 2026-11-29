@@ -26,6 +26,20 @@ test("the How soon answer goes to the app", () => {
   assert.equal(enquiryPayload(fields).urgency, "");
 });
 
+test("the heat pump make and model goes to the app, labelled, and stays off the message when blank", () => {
+  const blank = enquiryPayload(fields);
+  assert.equal(blank.heatPump, "");
+  assert.equal(blank.message, fields.message);
+
+  const given = enquiryPayload({ ...fields, heatPump: "Vaillant aroTHERM plus 5 kW" });
+  assert.equal(given.heatPump, "Vaillant aroTHERM plus 5 kW");
+  assert.equal(given.message, fields.message + "\n\nHeat pump make and model: Vaillant aroTHERM plus 5 kW");
+
+  const full = enquiryPayload({ ...fields, message: "x".repeat(4000), heatPump: "Grant Aerona3" });
+  assert.equal(full.heatPump, "Grant Aerona3");
+  assert.equal(full.message, "x".repeat(4000));
+});
+
 test("app says no or is down: reported, never thrown", async () => {
   assert.equal(await sendToJobs(fields, { JOBS_ENQUIRY_KEY: "k" }, async () => new Response("{}", { status: 401 })), "failed: 401");
   assert.equal(await sendToJobs(fields, { JOBS_ENQUIRY_KEY: "k" }, async () => { throw new TypeError("fetch failed"); }), "failed: TypeError");

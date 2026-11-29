@@ -42,7 +42,7 @@ The quote form sends mail with Cloudflare Email Sending (`send_email`). The dest
 
 `public/contact/index.html` posts to `/api/quote` as `multipart/form-data`.
 
-Fields: name, phone, email (optional), postcode, job, message, best time to call, consent tick box, photos (optional), and a honeypot named `hp` that people should leave blank. The field is off screen so a person does not fill it. If it has a value, the handler pretends the form succeeded and does not send an email.
+Fields: name, phone, email (optional), postcode, job, heat pump make and model (optional), message, best time to call, consent tick box, photos (optional), and a honeypot named `hp` that people should leave blank. The field is off screen so a person does not fill it. If it has a value, the handler pretends the form succeeded and does not send an email.
 
 Limits: up to 4 photos, 3MB each, 8MB together. JPG, PNG, WEBP, GIF or HEIC.
 
