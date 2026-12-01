@@ -24,7 +24,7 @@ Add the custom domains on the Worker: `lymeplumbing.co.uk` and `www.lymeplumbing
 
 `www.lymeplumbing.co.uk` stays attached to the Worker. The Worker answers it with one 301 to the same path on `https://lymeplumbing.co.uk`, and the query string is kept. A path without a trailing slash, such as `/services`, is a 301 to the slashed path. When both apply, that is one hop to the slashed apex address. `lymeplumbing.uk` is unchanged.
 
-`public/_redirects` is the Workers static-asset redirect file (same line format as Pages). There is no `_headers` file.
+`public/_redirects` is the Workers static-asset redirect file (same line format as Pages). `public/_headers` sets browser caching for fonts (a year) and images (a week); give a replaced image a new file name.
 
 ### Email binding
 
@@ -42,7 +42,7 @@ The quote form sends mail with Cloudflare Email Sending (`send_email`). The dest
 
 `public/contact/index.html` posts to `/api/quote` as `multipart/form-data`.
 
-Fields: name, phone, email (optional), postcode, job, message, best time to call, consent tick box, photos (optional), and a honeypot named `hp` that people should leave blank. The field is off screen so a person does not fill it. If it has a value, the handler pretends the form succeeded and does not send an email.
+Fields: name, phone, email (optional), postcode, job, heat pump make and model (optional), message, best time to call, consent tick box, photos (optional), and a honeypot named `hp` that people should leave blank. The field is off screen so a person does not fill it. If it has a value, the handler pretends the form succeeded and does not send an email.
 
 Limits: up to 4 photos, 3MB each, 8MB together. JPG, PNG, WEBP, GIF or HEIC.
 

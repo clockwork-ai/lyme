@@ -142,6 +142,7 @@ export async function parseSubmission(formData) {
   const message = cleanBody(field("message"));
   const bestTime = cleanHeader(field("best_time")) || "Any time";
   const urgency = cleanHeader(field("urgency"));
+  const heatPump = cleanHeader(field("heat_pump"));
   const consent = cleanHeader(field("consent"));
 
   if (!name || name.length > 80 || !phone || phone.length > 30 || !postcode || postcode.length > 10 || !message || message.length > 4000) {
@@ -169,6 +170,9 @@ export async function parseSubmission(formData) {
   }
   if (urgency && !URGENCY.includes(urgency)) {
     return { ok: false, status: 400, message: "Please choose how soon you need someone from the list." };
+  }
+  if (heatPump.length > 120) {
+    return { ok: false, status: 400, message: "Please keep the heat pump make and model to a short line, or leave it blank." };
   }
   if (consent !== "yes" && consent !== "on") {
     return { ok: false, status: 400, message: "Please tick the box to say Callum can contact you about this job." };
@@ -204,7 +208,7 @@ export async function parseSubmission(formData) {
   return {
     ok: true,
     honeypot: false,
-    fields: { name, phone, email, postcode, job, message, bestTime, urgency },
+    fields: { name, phone, email, postcode, job, message, bestTime, urgency, heatPump },
     files,
   };
 }
@@ -238,6 +242,7 @@ export function buildRawEmail(fields, files, jobsStatus) {
     "Email: " + (fields.email || "(not given)"),
     "Postcode: " + fields.postcode,
     "Job: " + fields.job,
+    "Heat pump make and model: " + (fields.heatPump || "(not given)"),
     "How soon: " + (fields.urgency || "(not asked)"),
     jobsStatusLine(jobsStatus),
     "Best time to call: " + fields.bestTime,
