@@ -101,7 +101,19 @@ test("call, email and text clicks are named from the link, and quote success wai
       assert.match(link, /^https:\/\/wa\.me\/447359838866(?:\?|$)/, `${file} ${link}`);
       assert.equal(/447846729203|447985379605|07846|07985|07359/.test(link), false, `${file} ${link}`);
     }
-    assert.equal(html.includes("07359"), false, file);
+    // The three drain preview pages print the WhatsApp number in the CTA sentence from the copy.
+    // Everywhere else that number stays in the wa.me link only.
+    const drainPreview =
+      file === "public/services/drain-unblocking/index.html" ||
+      file === "public/services/cctv-drain-survey/index.html" ||
+      file === "public/services/commercial-kitchen-drains/index.html";
+    if (drainPreview) {
+      const withoutWhatsapp = html.split("07359 838866").join("");
+      assert.equal(withoutWhatsapp.includes("07359"), false, file);
+      assert.equal(html.split("07359 838866").length - 1, 1, file);
+    } else {
+      assert.equal(html.includes("07359"), false, file);
+    }
     assert.equal(html.includes("07985"), false, file);
     assert.match(html, /07846 729203/, file);
     const tels = html.match(/href="tel:[^"]*"/g) || [];
